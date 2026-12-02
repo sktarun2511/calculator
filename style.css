@@ -3,19 +3,19 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --page: #252525;
-  --card: #101010;
-  --card-edge: #383532;
-  --text: #f5f2ec;
-  --muted: #8e8a84;
-  --key: #292929;
-  --key-hover: #3a3835;
-  --utility: #d3cec6;
-  --utility-text: #191816;
-  --gold: #c9a76b;
-  --gold-hover: #dfbd7d;
-  --line: #292725;
-  --panel: #171615;
+  --page: #242424;
+  --card: #050505;
+  --card-edge: #303030;
+  --text: #f5f5f7;
+  --muted: #8e8e93;
+  --key: #333336;
+  --key-hover: #4a4a4d;
+  --utility: #a5a5a8;
+  --utility-text: #111113;
+  --accent: #ff9f0a;
+  --accent-hover: #ffb340;
+  --line: #303033;
+  --panel: #171719;
   --shadow: 0 28px 90px rgb(0 0 0 / 35%);
 }
 
@@ -30,8 +30,8 @@ html[data-theme="light"] {
   --key-hover: #dcd7ce;
   --utility: #d7d1c6;
   --utility-text: #24211b;
-  --gold: #ae884b;
-  --gold-hover: #9c7439;
+  --accent: #d98200;
+  --accent-hover: #ef970a;
   --line: #e6e1d8;
   --panel: #f8f6f1;
   --shadow: 0 28px 90px rgb(40 35 25 / 15%);
@@ -69,7 +69,7 @@ button {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible + .switch-track {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -97,9 +97,9 @@ input:focus-visible + .switch-track {
   width: 28px;
   height: 28px;
   place-items: center;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--accent);
   border-radius: 50%;
-  color: var(--gold);
+  color: var(--accent);
   font-family: Georgia, serif;
   font-size: 15px;
   letter-spacing: 0;
@@ -147,8 +147,8 @@ input:focus-visible + .switch-track {
 
 .settings-trigger:hover,
 .icon-button:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .settings-trigger svg,
@@ -195,7 +195,7 @@ main {
 
 .eyebrow {
   margin: 0;
-  color: var(--gold);
+  color: var(--accent);
   font-size: 9px;
   font-weight: 650;
   letter-spacing: 0.19em;
@@ -235,7 +235,7 @@ main {
 }
 
 .history-count {
-  color: var(--gold);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -266,7 +266,7 @@ main {
   max-width: 100%;
   margin: 0;
   overflow: hidden;
-  font-size: clamp(38px, 12vw, 52px);
+  font-size: clamp(42px, 14vw, 68px);
   font-weight: 300;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.055em;
@@ -292,7 +292,7 @@ main {
 .keypad {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .key {
@@ -325,38 +325,52 @@ main {
   color: var(--utility-text);
   font-size: 15px;
   font-weight: 550;
+  text-align: center;
 }
 
 .key-utility:hover {
-  background: var(--key-hover);
-  color: var(--text);
+  background: var(--utility);
+  color: var(--utility-text);
+  filter: brightness(0.9);
 }
 
 .key-clear:hover {
-  background: #bd6255;
+  background: #e8483f;
   color: #fff;
+  filter: none;
 }
 
 .key-operator {
-  border-color: rgb(201 167 107 / 18%);
-  background: color-mix(in srgb, var(--gold) 19%, var(--key));
-  color: var(--gold);
+  border-color: transparent;
+  background: var(--utility);
+  color: var(--utility-text);
   font-size: 23px;
 }
 
 .key-operator:hover {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: #17130d;
+  border-color: transparent;
+  background: var(--utility);
+  color: var(--utility-text);
+  filter: brightness(0.9);
 }
 
 .key-equals {
-  background: var(--gold);
-  color: #17130d;
+  grid-column: span 2;
+  aspect-ratio: auto;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
 }
 
 .key-equals:hover {
-  background: var(--gold-hover);
+  background: var(--accent-hover);
+  filter: none;
+}
+
+.key-zero {
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
 }
 
 .keyboard-hint {
@@ -368,7 +382,7 @@ main {
 
 .keyboard-hint span {
   padding: 0 5px;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .history-view {
@@ -379,9 +393,9 @@ main {
 .history-notice {
   margin: 0 0 22px;
   padding: 11px 12px;
-  border: 1px solid color-mix(in srgb, var(--gold) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
   border-radius: 10px;
-  background: color-mix(in srgb, var(--gold) 7%, transparent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
   color: var(--muted);
   font-size: 11px;
   line-height: 1.5;
@@ -413,7 +427,7 @@ main {
 }
 
 .text-button:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .history-list {
@@ -438,8 +452,8 @@ main {
 }
 
 .history-entry:hover {
-  border-color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 5%, transparent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 
 .history-entry-expression {
@@ -579,12 +593,12 @@ main {
 }
 
 .switch input:checked + .switch-track {
-  border-color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 28%, var(--key));
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 28%, var(--key));
 }
 
 .switch input:checked + .switch-track::after {
-  background: var(--gold);
+  background: var(--accent);
   transform: translateX(18px);
 }
 
