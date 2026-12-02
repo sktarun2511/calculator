@@ -1,5 +1,11 @@
 # Ex.No:06 JavaScript Calculator
 ## Date:
+03 December 2026
+
+## Reg no
+
+26015012
+
 ## AIM
 
 To design and develop a simple calculator using HTML, CSS, and JavaScript to perform basic arithmetic operations such as addition, subtraction, multiplication, and division.
@@ -19,14 +25,21 @@ To design and develop a simple calculator using HTML, CSS, and JavaScript to per
 
 ## PROGRAM
 
+The implemented program source code is provided in:
 
+- [index.html](index.html)
+- [style.css](style.css)
+- [script.js](script.js)
 
 ## OUTPUT
 
+Successful arithmetic operation:
 
-## RESULT
+![Calculator showing a successful arithmetic operation](assets/calculator-success.png)
 
-Thus, a JavaScript-based calculator was successfully designed and developed to perform basic arithmetic operations using HTML, CSS, and JavaScript.
+Division-by-zero handling:
+
+![Calculator showing the division-by-zero message](assets/division-by-zero.png)
 
 ## RESULT
 
