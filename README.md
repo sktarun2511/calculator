@@ -1,10 +1,7 @@
-# Ex.No:06 JavaScript Calculator
-## Date:
-03 December 2026
+# Ex 06 JavaScript Calculator
+## Date: 03 December 2026
 
-## Reg no
-
-26015012
+## Reg no: 26015012
 
 ## AIM
 
@@ -1435,14 +1432,21 @@ renderHistory();
 ```
 
 ## OUTPUT
+Dark mode:
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 023726" src="https://github.com/user-attachments/assets/71b1334c-7e60-4a95-a5a7-12ea67ec67c6" />
+
+Settings Page:
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 023341" src="https://github.com/user-attachments/assets/04cfa06c-9074-4fc4-bba8-3adb735c5d41" />
 
 Successful arithmetic operation:
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 023304" src="https://github.com/user-attachments/assets/ffcade13-e608-4953-aeff-23556a1bf377" />
 
-![Calculator showing a successful arithmetic operation](assets/calculator-success.png)
+Calculation History:
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 023321" src="https://github.com/user-attachments/assets/e87df7d8-356f-4ca0-b240-facd8b5a0dae" />
 
 Division-by-zero handling:
 
-![Calculator showing the division-by-zero message](assets/division-by-zero.png)
+<img width="1920" height="1080" alt="Screenshot 2026-12-03 023222" src="https://github.com/user-attachments/assets/68d633f7-4f18-4fca-8935-9bce7b5cdc21" />
 
 ## RESULT
 
