@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#252525">
+    <meta name="description" content="A refined, responsive calculator for everyday arithmetic.">
+    <title>MY CALCULATOR</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="MY CALCULATOR home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>MY CALCULATOR</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#home">Home</a>
+        <a class="nav-link" href="#features">Features</a>
+        <button class="nav-link nav-settings-link" id="settings-link" type="button" aria-controls="settings-panel" aria-expanded="false">Settings</button>
+        <button class="settings-trigger" id="settings-trigger" type="button" aria-label="Open settings" aria-controls="settings-panel" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.15a3.85 3.85 0 1 0 0 7.7 3.85 3.85 0 0 0 0-7.7Zm9 4.9v-2.1l-2.17-.52a7.3 7.3 0 0 0-.68-1.64l1.16-1.91-1.49-1.49-1.91 1.16a7.3 7.3 0 0 0-1.64-.68L13.75 3.7h-2.1l-.52 2.17a7.3 7.3 0 0 0-1.64.68L7.58 5.39 6.09 6.88l1.16 1.91a7.3 7.3 0 0 0-.68 1.64L4.4 10.95v2.1l2.17.52c.15.58.38 1.13.68 1.64l-1.16 1.91 1.49 1.49 1.91-1.16c.51.3 1.06.53 1.64.68l.52 2.17h2.1l.52-2.17a7.3 7.3 0 0 0 1.64-.68l1.91 1.16 1.49-1.49-1.16-1.91c.3-.51.53-1.06.68-1.64L21 13.05Z"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="calculator-section" id="home" aria-label="Calculator">
+        <div class="calculator-card">
+          <div class="card-topline">
+            <p class="eyebrow">EVERYDAY PRECISION</p>
+            <div class="view-tabs" role="tablist" aria-label="Calculator views">
+              <button class="view-tab is-selected" id="calculator-tab" type="button" role="tab" aria-selected="true" aria-controls="calculator-view" data-view="calculator">Calculator</button>
+              <button class="view-tab" id="history-tab" type="button" role="tab" aria-selected="false" aria-controls="history-view" data-view="history">History <span class="history-count" id="history-count">0</span></button>
+            </div>
+          </div>
+
+          <section class="calculator-view" id="calculator-view" role="tabpanel" aria-labelledby="calculator-tab">
+            <div class="display" aria-live="polite" aria-atomic="true">
+              <p class="expression" id="expression" aria-label="Current expression"></p>
+              <p class="result" id="result" aria-label="Result">0</p>
+            </div>
+            <div class="keypad" aria-label="Calculator keypad">
+              <button class="key key-utility key-clear" type="button" data-action="clear" aria-label="Clear current calculation">CE</button>
+              <button class="key key-utility" type="button" data-action="sign" aria-label="Change sign">+/−</button>
+              <button class="key key-utility" type="button" data-action="percent" aria-label="Percent">%</button>
+              <button class="key key-operator" type="button" data-action="operator" data-value="/" aria-label="Divide">÷</button>
+
+              <button class="key" type="button" data-action="digit" data-value="7">7</button>
+              <button class="key" type="button" data-action="digit" data-value="8">8</button>
+              <button class="key" type="button" data-action="digit" data-value="9">9</button>
+              <button class="key key-operator" type="button" data-action="operator" data-value="*" aria-label="Multiply">×</button>
+
+              <button class="key" type="button" data-action="digit" data-value="4">4</button>
+              <button class="key" type="button" data-action="digit" data-value="5">5</button>
+              <button class="key" type="button" data-action="digit" data-value="6">6</button>
+              <button class="key key-operator" type="button" data-action="operator" data-value="-" aria-label="Subtract">−</button>
+
+              <button class="key" type="button" data-action="digit" data-value="1">1</button>
+              <button class="key" type="button" data-action="digit" data-value="2">2</button>
+              <button class="key" type="button" data-action="digit" data-value="3">3</button>
+              <button class="key key-operator" type="button" data-action="operator" data-value="+" aria-label="Add">+</button>
+
+              <button class="key" type="button" data-action="digit" data-value="0">0</button>
+              <button class="key" type="button" data-action="decimal" aria-label="Decimal point">.</button>
+              <button class="key key-operator key-equals" type="button" data-action="equals" aria-label="Equals">=</button>
+            </div>
+            <p class="keyboard-hint">Keyboard ready <span>·</span> Enter to calculate</p>
+          </section>
+
+          <section class="history-view" id="history-view" role="tabpanel" aria-labelledby="history-tab" hidden>
+            <p class="history-notice">Calculation history is temporary and will be cleared when you refresh the page.</p>
+            <div class="history-heading">
+              <div>
+                <p class="eyebrow">RECENT WORK</p>
+                <h1>History</h1>
+              </div>
+              <button class="text-button" id="clear-history" type="button">Clear history</button>
+            </div>
+            <ol class="history-list" id="history-list" aria-label="Calculation history"></ol>
+            <p class="empty-history" id="empty-history">Your calculations will appear here.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-label="Calculator features">
+        <p class="eyebrow">MADE FOR THE MOMENT</p>
+        <p class="feature-copy">Thoughtful essentials. Clear results. No distractions.</p>
+        <div class="feature-details">
+          <span>Four everyday operations</span>
+          <span>Keyboard friendly</span>
+          <span>Temporary calculation history</span>
+        </div>
+      </section>
+    </main>
+
+    <aside class="settings-panel" id="settings-panel" aria-labelledby="settings-title" aria-hidden="true">
+      <div class="settings-panel-header">
+        <div>
+          <p class="eyebrow">PERSONALIZE</p>
+          <h2 id="settings-title">Settings</h2>
+        </div>
+        <button class="icon-button" id="close-settings" type="button" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <span class="setting-name">Light appearance</span>
+          <span class="setting-description">Switch to a softer palette</span>
+        </div>
+        <label class="switch">
+          <input id="theme-toggle" type="checkbox" aria-label="Enable light theme">
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <span class="setting-name">Sound effects</span>
+          <span class="setting-description" id="sound-description">A quiet tone with each key</span>
+        </div>
+        <label class="switch">
+          <input id="sound-toggle" type="checkbox" aria-label="Enable sound effects">
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+      </div>
+      <p class="settings-footnote">Settings apply for this visit only.</p>
+    </aside>
+    <button class="panel-backdrop" id="panel-backdrop" type="button" aria-label="Close settings" tabindex="-1"></button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
